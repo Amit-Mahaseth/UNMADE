@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11110f">
+  <title>UNMADE — A machine for unfinished ideas</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="Interactive generative artwork"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="UNMADE home">
+      <span class="brand-mark"></span>
+      <span>UNMADE</span>
+    </a>
+    <div class="edition">A MACHINE FOR UNFINISHED IDEAS <span>© 2026</span></div>
+    <button class="icon-btn" id="help-btn" aria-label="Open help">?</button>
+  </header>
+
+  <aside class="mode-rail" aria-label="Visual modes">
+    <span class="rail-label">BEHAVIOUR</span>
+    <button class="mode-btn active" data-mode="0"><b>01</b><span>ORBIT</span></button>
+    <button class="mode-btn" data-mode="1"><b>02</b><span>DRIFT</span></button>
+    <button class="mode-btn" data-mode="2"><b>03</b><span>SHARD</span></button>
+    <button class="mode-btn" data-mode="3"><b>04</b><span>VORTEX</span></button>
+    <button class="mode-btn" data-mode="4"><b>05</b><span>WEAVE</span></button>
+  </aside>
+
+  <section class="word-panel" aria-label="Word selection">
+    <span class="eyebrow">CURRENT IDEA</span>
+    <div class="word-row">
+      <span id="current-word">UNMADE</span>
+      <button id="next-word" aria-label="Next word">↗</button>
+    </div>
+    <select id="word-select" aria-label="Choose word"></select>
+  </section>
+
+  <section class="idea-panel" aria-label="Idea state">
+    <span class="eyebrow">IDEA STATE</span>
+    <b id="idea-state">QUESTIONING / OPEN</b>
+    <span id="idea-note">The idea is still asking to become something.</span>
+  </section>
+
+  <section class="energy-panel" aria-label="System energy">
+    <div class="energy-heading"><span>SYSTEM ENERGY</span><output id="energy-output">35%</output></div>
+    <input id="energy" type="range" min="10" max="100" value="35" aria-label="System energy">
+    <div class="scale"><span>QUIET</span><span>VOLATILE</span></div>
+  </section>
+
+  <section class="palette-panel" aria-label="Color palette">
+    <span class="eyebrow">CHROMA</span>
+    <div id="palette-options" class="palette-options"></div>
+  </section>
+
+  <div class="hint">
+    <span class="pulse-dot"></span>
+    <span id="hint-text">MOVE TO ATTRACT · CLICK TO DISTURB</span>
+  </div>
+
+  <footer class="dock">
+    <div class="status"><span class="status-dot"></span><span id="status">LIVE / ORBIT</span></div>
+    <div class="actions">
+      <button id="pause-btn" title="Pause animation"><span>Ⅱ</span> PAUSE</button>
+      <button id="reset-btn" title="Rebuild system"><span>↻</span> RESET</button>
+      <button id="fullscreen-btn" title="Toggle fullscreen"><span>↗</span> FULLSCREEN</button>
+      <button id="save-btn" class="save" title="Save artwork"><span>↓</span> SAVE PNG</button>
+    </div>
+  </footer>
+
+  <dialog id="help-dialog">
+    <button id="close-help" class="dialog-close" aria-label="Close help">×</button>
+    <span class="eyebrow">FIELD GUIDE / 001</span>
+    <h2>Make a mark.<br>Leave it unfinished.</h2>
+    <p>UNMADE is a living generative system. Every gesture changes the artwork; every mode asks the same idea to behave differently.</p>
+    <div class="guide-grid">
+      <div><b>MOVE</b><span>Attract fragments</span></div>
+      <div><b>CLICK</b><span>Disturb the system</span></div>
+      <div><b>SPACE</b><span>Cycle behaviour</span></div>
+      <div><b>N</b><span>Change the idea</span></div>
+      <div><b>R</b><span>Rebuild fragments</span></div>
+      <div><b>P</b><span>Pause / resume</span></div>
+    </div>
+    <button id="begin-btn" class="begin-btn">ENTER THE MACHINE →</button>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
